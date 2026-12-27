@@ -217,14 +217,17 @@ async function turn() {
   if (!pool.length) $("grab").textContent = "อีกครั้ง";
 }
 $("grab").onclick = turn;
+// the back text travels inside the caption, so the Sheet script cannot drop it
+const unpack = p => { const [text, back] = (p.text || "").split("\u241E"); return {...p, text, back: back || p.back || ""}; };
 function render() {
   for (const k of ["hello","to","msg","from","moments"]) $(k).textContent = DATA[k];
-  $("photos").replaceChildren(...DATA.photos.map(p => {
+  $("photos").replaceChildren(...DATA.photos.map(raw => {
+    const p = unpack(raw);
     const f = el("figure"), src = p.img || p.src;
     const ph = el("div", {className: "ph", textContent: p.icon || "♡"});
     const card = el("button", {type:"button", className:"flip", ariaLabel:"พลิกรูป " + (p.text || "")});
     card.onclick = () => { card.classList.add("turning"); setTimeout(() => { card.classList.toggle("turned"); card.classList.remove("turning"); card.ariaPressed = card.classList.contains("turned"); card.ariaLabel = card.ariaPressed === "true" ? p.back || "แตะเพื่อดูรูป" : "พลิกรูป " + (p.text || ""); }, 200); };
-    card.append(src ? el("img", {src, alt: p.text, onerror: e => e.target.replaceWith(ph)}) : ph, el("span", {className:"behind", textContent: p.back || ""}));
+    card.append(src ? el("img", {src, alt: p.text, onerror: e => e.target.replaceWith(ph)}) : ph, el("span", {className:"behind", textContent: p.back || "ยังไม่มีข้อความหลังรูป"}));
     f.append(card, p.text || "");
     return f;
   }));
@@ -281,7 +284,8 @@ function addReason(text = "") {
   row.append(el("input", {value:text, ariaLabel:"ข้อความ"}), removeButton(row));
   $("e-reasons").append(row);
 }
-function addPhoto(p = {}, picked) {
+function addPhoto(raw = {}, picked) {
+  const p = unpack(raw);
   const row = el("div", {className:"row"}), img = el("img", {alt:"", hidden:!p.img});
   if (p.img) img.src = p.img;
   const file = el("input", {type:"file", accept:"image/*", ariaLabel:"รูป"});
@@ -335,7 +339,7 @@ $("form").onsubmit = async e => {
       if (row.photo) { row.data = await shrink(row.photo); row.photo = null; }
       const text = row.querySelector('[aria-label="คำบรรยาย"]').value;
       const back = row.querySelector('[aria-label="ข้อความหลังรูป"]').value;
-      if (row.data || text || back) list.push({img: row.data, text, back});
+      if (row.data || text || back) list.push({img: row.data, text: back ? text + "\u241E" + back : text});
     }
     const next = {};
     for (const k of ["hello","to","msg","from","start","moments","finale"]) next[k] = $("e-"+k).value;
