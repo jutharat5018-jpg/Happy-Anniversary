@@ -12,6 +12,14 @@
 body{background:linear-gradient(160deg,#ffe3ec,#fff1c9 45%,#d5f0ff) fixed;color:var(--ink);font-family:Anuphan,sans-serif;font-weight:400;min-height:100vh;overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.flip{display:block;width:100%;aspect-ratio:1;position:relative;margin-bottom:8px;border:0;padding:0;background:#fffdf9;color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s}
+.flip .behind{position:absolute;inset:0;display:none;overflow:auto;padding:16px;white-space:pre-line;align-content:center}
+.flip.turned .behind{display:grid}
+.flip.turned>:not(.behind){visibility:hidden}
+.flip.turning{transform:scaleX(0)}
+.flip img,.flip .ph{margin:0}
+</style>
 </head>
 <body>
 <style>
@@ -220,7 +228,10 @@ function render() {
   $("photos").replaceChildren(...DATA.photos.map(p => {
     const f = el("figure"), src = p.img || p.src;
     const ph = el("div", {className: "ph", textContent: p.icon || "♡"});
-    f.append(src ? el("img", {src, alt: p.text, onerror: e => e.target.replaceWith(ph)}) : ph, p.text);
+    const card = el("button", {type:"button", className:"flip", ariaLabel:"พลิกรูป " + (p.text || "")});
+    card.onclick = () => { card.classList.add("turning"); setTimeout(() => { card.classList.toggle("turned"); card.classList.remove("turning"); card.ariaPressed = card.classList.contains("turned"); card.ariaLabel = card.ariaPressed === "true" ? p.back || "แตะเพื่อดูรูป" : "พลิกรูป " + (p.text || ""); }, 200); };
+    card.append(src ? el("img", {src, alt: p.text, onerror: e => e.target.replaceWith(ph)}) : ph, el("span", {className:"behind", textContent: p.back || "รักนะ ♥"}));
+    f.append(card, p.text || "");
     return f;
   }));
   const [y,mo,d] = DATA.start.split("-").map(Number), now = new Date();
@@ -290,6 +301,7 @@ function addPhoto(p = {}, picked) {
   const pick = el("button", {type:"button", textContent:"เลือกรูปจากเครื่อง", onclick: () => file.click()});
   row.append(img, file, el("input", {value:p.text || "", placeholder:"คำบรรยาย", ariaLabel:"คำบรรยาย"}), link, removeButton(row), pick);
   row.insertBefore(pick, row.children[2]);
+  row.insertBefore(el("input", {value:p.back || "", placeholder:"ข้อความหลังรูป", ariaLabel:"ข้อความหลังรูป"}), link);
   if (picked) show(picked);
   $("e-photos").append(row);
 }
@@ -329,7 +341,8 @@ $("form").onsubmit = async e => {
     for (const row of $("e-photos").querySelectorAll(".row")) {
       if (row.photo) { row.data = await shrink(row.photo); row.photo = null; }
       const text = row.querySelector('[aria-label="คำบรรยาย"]').value;
-      if (row.data || text) list.push({img: row.data, text});
+      const back = row.querySelector('[aria-label="ข้อความหลังรูป"]').value;
+      if (row.data || text || back) list.push({img: row.data, text, back});
     }
     const next = {};
     for (const k of ["hello","to","msg","from","start","moments","finale"]) next[k] = $("e-"+k).value;
