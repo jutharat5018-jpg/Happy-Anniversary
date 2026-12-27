@@ -299,7 +299,7 @@ $("form").onsubmit = async e => {
 $("edit").onclick = openEditor;
 $("close").onclick = () => $("editor").hidden = true;
 render();
-$("edit").hidden = new URLSearchParams(location.search).has("view");
+$("edit").hidden = !new URLSearchParams(location.search).has("edit");
 server("load").then(saved => {
   if (saved) { DATA = {...DATA, ...saved}; render(); }
 }).catch(err => console.warn("Google Sheet not loaded:", err));
