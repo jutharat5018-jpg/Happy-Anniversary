@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>จดหมายวันครบรอบของเรา</title>
 <meta name="claude:search" content="จดหมายเซอร์ไพรส์วันครบรอบ แตะซองเพื่ออ่านข้อความ ดูรูปความทรงจำ และหมุนตู้สุ่มซองบอกรัก สีพาสเทล">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
@@ -373,5 +373,26 @@ server("load").then(saved => {
     DATA = {...DATA, ...saved}; render(); }
 }).catch(err => console.warn("Google Sheet not loaded:", err));
 </script>
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#stage{min-height:100svh}
+#letter{overflow-wrap:anywhere}
+#edit{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+@media (max-width:380px){.sheet{padding:24px 16px}#machine{zoom:.9}}
+/* iPad */
+@media (min-width:700px){
+  html{font-size:18px}
+  #letter{max-width:720px}
+  #env{width:420px}
+  .sheet{padding:48px 44px}
+}
+/* computer */
+@media (min-width:1100px){
+  #letter{max-width:880px}
+  #env{width:480px}
+}
+/* phone held sideways */
+@media (max-height:500px){#stage{gap:16px}#env{width:240px;margin-top:48px}}
+</style>
 </body>
 </html>
