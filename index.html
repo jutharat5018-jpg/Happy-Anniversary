@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our anniversary letter</title>
+<meta name="claude:search" content="An anniversary surprise letter. Tap the envelope and the paper slides out to show a message and photo memories, in bright pastel colors, with a claw machine of love-reason envelopes.">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe3ec;--env:#ffc8d6;--env2:#ffb3c6;--paper:#fffdf9;--ink:#3d2c5e;--seal:#9d86d9;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(160deg,#ffe3ec,#fff1c9 45%,#d5f0ff) fixed;color:var(--ink);font-family:Quicksand,sans-serif;font-weight:500;min-height:100vh;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:24px;text-align:center}
+h1{font-weight:500;font-size:1.5rem}
+#env{position:relative;width:min(320px,88vw);aspect-ratio:3/2;margin-top:70px;border:0;background:none;cursor:pointer;perspective:900px}
+#env span{position:absolute;display:block}
+.back{inset:0;background:#f4a6bb;border-radius:4px;box-shadow:0 16px 36px #0000001a}
+.peek{left:6%;right:6%;top:6%;height:88%;background:var(--paper);border-radius:6px;color:var(--ink);font:500 1.1rem Quicksand,sans-serif;padding-top:14px;z-index:1;transition:transform 1s .7s cubic-bezier(.3,.8,.3,1)}
+.front{inset:0;background:var(--env);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:0 0 4px 4px;z-index:2}
+.flap{left:0;right:0;top:0;height:62%;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;transition:transform .7s,z-index 0s .35s}
+.seal{left:50%;top:62%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--seal);color:var(--paper);font-size:18px;line-height:40px;z-index:4;box-shadow:none;transition:.3s;animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.08)}}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0;animation:none}
+.open .peek{transform:translateY(-62%)}
+</style>
+<main id="stage">
+  <h1 id="hello"></h1>
+  <button id="env" aria-label="Open the envelope">
+    <span class="back"></span><span class="peek">For you ♥</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
+  </button>
+  <p>Tap the envelope</p>
+</main>
+
+<style>
+#letter{display:none;max-width:560px;margin:0 auto;padding:24px 16px 48px}
+#letter.show{display:block;animation:rise 1s both}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}}
+.sheet{background:var(--paper);color:var(--ink);border-radius:4px;padding:36px 26px;box-shadow:0 10px 30px #00000012;line-height:32px}
+.sheet h2{font:500 1.3rem/48px Quicksand,sans-serif;color:var(--seal)}
+#msg{white-space:pre-line;margin:16px 0}
+#from{text-align:right;font-weight:500}
+h3{font:500 1.2rem Quicksand,sans-serif;text-align:center;margin:40px 0 20px}
+#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:0 10px}
+figure{background:#fff;color:var(--ink);padding:10px 10px 14px;box-shadow:0 6px 18px #00000012;text-align:center}
+figure img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#fffdf9;font-size:2rem;margin-bottom:8px}
+figure:nth-child(4n+1){background:#ffc2d4}figure:nth-child(4n+2){background:#ffe58a}figure:nth-child(4n+3){background:#b9e6ff}figure:nth-child(4n){background:#d6c6ff}
+#days{text-align:center;margin-top:32px;font-weight:700}
+#days b{display:block;font-size:3.5rem;line-height:1.2;color:var(--seal)}
+#reasons{display:grid;gap:12px;padding:0 20px}
+#machine{max-width:340px;margin:0 auto;background:var(--seal);border-radius:24px 24px 12px 12px;padding:14px}
+#glass{position:relative;height:280px;background:#e9f7ff;border-radius:12px;overflow:hidden}
+#claw{position:absolute;top:0;left:50%;width:4px;height:40px;margin-left:-2px;background:#8a80a8;transition:left .5s,height .8s;z-index:2}
+#claw::after{content:"";position:absolute;bottom:-22px;left:-18px;width:40px;height:24px;border:5px solid #8a80a8;border-bottom:0;border-radius:22px 22px 0 0;transition:.3s}
+#claw.grip::after{width:30px;left:-13px}
+.mail{position:absolute;width:64px;height:44px;margin-left:-32px;border-radius:4px;background:linear-gradient(to bottom right,transparent 49%,#0000001a 50%,transparent 52%) left/50% 60% no-repeat,linear-gradient(to bottom left,transparent 49%,#0000001a 50%,transparent 52%) right/50% 60% no-repeat,var(--c);box-shadow:0 3px 8px #0003;display:flex;align-items:flex-end;justify-content:center;transition:bottom .8s,left .5s}
+#keys{display:flex;gap:10px;justify-content:center;margin-top:14px}
+#keys button{font:700 1.1rem Quicksand,sans-serif;min-width:64px;padding:12px 16px;border:0;border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}
+#keys #grab{background:#ffe58a}
+#keys button:disabled{opacity:.5}
+#pop{margin:auto;width:min(320px,86vw);border:6px solid var(--env);border-radius:16px;padding:32px 20px 20px;background:var(--paper);color:var(--ink);text-align:center}
+#pop[open]{animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+#pop::backdrop{background:#3d2c5e99}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+#won{font:700 1.3rem/1.6 Quicksand,sans-serif;margin-bottom:24px;overflow-wrap:anywhere}
+#pop button{font:700 1rem Quicksand,sans-serif;padding:10px 28px;border:0;border-radius:99px;background:var(--env);color:var(--ink);cursor:pointer}
+.fall{position:fixed;top:-30px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#edit{position:fixed;right:12px;bottom:12px;z-index:10;padding:10px 18px;border:0;border-radius:99px;background:var(--seal);color:#fff;font:700 1rem Quicksand,sans-serif;cursor:pointer}
+#editor{position:fixed;inset:0;z-index:11;overflow:auto;background:var(--paper);color:var(--ink);padding:20px 16px 48px}
+#edit[hidden],#editor[hidden]{display:none}
+#form{max-width:520px;margin:0 auto;display:grid;gap:12px}
+#form label{display:grid;gap:4px;font-weight:700}
+#form input,#form textarea{width:100%;font:500 1rem Quicksand,sans-serif;padding:10px;border:1px solid var(--env2);border-radius:8px;background:#fff;color:var(--ink)}
+#form fieldset{border:1px solid var(--env);border-radius:12px;padding:12px;display:grid;gap:8px;min-width:0}
+#form img{width:96px;height:96px;object-fit:cover;border-radius:8px}
+#form button{font:700 1rem Quicksand,sans-serif;padding:12px;border-radius:99px;border:1px solid var(--seal);background:#fff;color:var(--ink);cursor:pointer}
+#form #save{background:var(--env)}
+figure{position:relative;margin-top:6px}
+figure::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,#c7ead8cc 0 8px,#e3f6ecd9 8px 16px);box-shadow:0 1px 3px #0000001f}
+figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
+#again{display:block;margin:40px auto 0;font:500 1rem Quicksand,sans-serif;padding:10px 24px;border-radius:99px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+</style>
+<section id="letter">
+  <article class="sheet"><h2 id="to" tabindex="-1"></h2><p id="msg"></p><p id="from"></p></article>
+  <div id="days"></div>
+  <h3 id="moments"></h3>
+  <div id="photos"></div>
+  <h3>Why I love you</h3>
+  <div id="machine">
+    <div id="glass"><div id="claw"></div></div>
+    <div id="keys"><button id="left" aria-label="Move claw left">◀</button><button id="grab">Grab</button><button id="right" aria-label="Move claw right">▶</button></div>
+  </div>
+  <dialog id="pop" aria-labelledby="won"><form method="dialog"><p id="won"></p><button>Close</button></form></dialog>
+  <button id="again">Close the letter</button>
+</section>
+
+<button id="edit" hidden>✎ Edit</button>
+<div id="editor" hidden><form id="form">
+  <h2>Edit your page</h2>
+  <label>Title<input id="e-hello"></label>
+  <label>Letter to<input id="e-to"></label>
+  <label>Message<textarea id="e-msg" rows="8"></textarea></label>
+  <label>From<input id="e-from"></label>
+  <label>Day you got together<input id="e-start" type="date" required></label>
+  <fieldset id="e-reasons"><legend>5 reasons (claw machine envelopes)</legend></fieldset>
+  <label>Heading above photos<input id="e-moments"></label>
+  <fieldset id="e-photos"><legend>Photos</legend></fieldset>
+  <label>Password<input id="e-pass" type="password" required></label>
+  <p id="status" role="status"></p>
+  <button id="save">Save</button>
+  <button type="button" id="close">Close</button>
+</form></div>
+<script>
+// ===== Edit your text here =====
+let DATA = {
+  moments: "Our moments",
+  hello: "Happy Anniversary",
+  to: "My love,",
+  msg: "Thank you for being by my side.\nThrough the laughs, the tired days, and the ordinary ones that feel special because of you.\n\nI want to keep holding your hand for all the years to come.\nI love you so much.",
+  from: "Yours always ♥",
+  start: "2025-01-01", // SAMPLE date: the day you got together (YYYY-MM-DD)
+  reasons: ["Your smile makes my day","You always listen to me","You make ordinary days fun","You believe in me","You feel like home"],
+  // src: photo, empty shows a placeholder
+  photos: [
+    {src:"", icon:"♡", text:"The day we met"},
+    {src:"", icon:"♡", text:"Our favorite date"},
+    {src:"", icon:"♡", text:"Our trip"},
+    {src:"", icon:"♡", text:"My favorite smile"}
+  ]
+};
+const $ = id => document.getElementById(id);
+const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
+const n5 = [0,1,2,3,4];
+const covers = ["#ffc2d1","#ffe3a3","#bde0fe","#d7c6f5","#c7ead8"];
+const spots = [12,31,50,69,88];
+let pos = 2, busy = false, run = 0;
+const moveClaw = p => { pos = Math.max(0, Math.min(4, p)); $("claw").style.left = spots[pos] + "%"; };
+const lock = v => { busy = v; for (const b of $("keys").children) b.disabled = v; };
+function fillMachine() {
+  run++;
+  $("glass").querySelectorAll(".mail").forEach(m => m.remove());
+  DATA.reasons.slice(0,5).forEach((t,i) => {
+    const m = el("div", {className: "mail", textContent: "♥"});
+    m.style.cssText = `left:${spots[i]}%;bottom:${i%2 ? 26 : 10}px;--c:${covers[i]}`;
+    m.dataset.i = i;
+    $("glass").append(m);
+  });
+  $("claw").className = ""; $("claw").style.height = ""; moveClaw(2); lock(false);
+  $("pop").close();
+}
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+async function grab() {
+  if (busy) return;
+  const left = [...$("glass").querySelectorAll(".mail")];
+  if (!left.length) return fillMachine();
+  lock(true);
+  const id = run;
+  // always catch the nearest envelope so nobody misses
+  const m = left.sort((a,b) => Math.abs(a.dataset.i-pos) - Math.abs(b.dataset.i-pos))[0];
+  const i = +m.dataset.i;
+  moveClaw(i); await wait(500);
+  $("claw").style.height = "216px"; await wait(850);
+  if (id !== run) return;
+  $("claw").className = "grip"; await wait(300);
+  $("claw").style.height = ""; m.style.bottom = "180px"; await wait(900);
+  if (id !== run) return;
+  $("won").textContent = "💌 " + DATA.reasons[i];
+  $("pop").showModal();
+  m.remove(); $("claw").className = ""; lock(false);
+  if (left.length === 1) $("grab").textContent = "Play again";
+}
+$("left").onclick = () => moveClaw(pos-1);
+$("right").onclick = () => moveClaw(pos+1);
+$("grab").onclick = () => { $("grab").textContent = "Grab"; grab(); };
+function render() {
+  for (const k of ["hello","to","msg","from","moments"]) $(k).textContent = DATA[k];
+  $("photos").replaceChildren(...DATA.photos.map(p => {
+    const f = el("figure"), src = p.img || p.src;
+    f.append(src ? el("img", {src, alt: p.text}) : el("div", {className: "ph", textContent: p.icon || "♡"}), p.text);
+    return f;
+  }));
+  const [y,mo,d] = DATA.start.split("-").map(Number), now = new Date();
+  const n = Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) - Date.UTC(y,mo-1,d)) / 864e5);
+  $("days").replaceChildren("Together for", el("b", {textContent: n}), "days");
+  $("grab").textContent = "Grab";
+  fillMachine();
+}
+function hearts() {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const colors = ["#ff9ebb","#c3a6f0","#ffd166","#90cdf4"];
+  for (let i = 0; i < 40; i++) {
+    const h = document.createElement("span");
+    h.className = "fall"; h.textContent = "♥";
+    h.style.cssText = `left:${Math.random()*95}vw;color:${colors[i%4]};font-size:${14+Math.random()*18}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.5}s`;
+    h.onanimationend = () => h.remove();
+    document.body.append(h);
+  }
+}
+let timer;
+$("env").onclick = () => {
+  $("env").classList.add("open");
+  if (!document.querySelector(".fall")) hearts();
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    $("stage").style.display = "none";
+    $("letter").classList.add("show");
+    scrollTo(0, 0);
+    $("to").focus({preventScroll:true});
+  }, 2300);
+};
+$("again").onclick = () => {
+  $("letter").classList.remove("show");
+  $("stage").style.display = "";
+  $("env").classList.remove("open");
+  scrollTo(0, 0);
+};
+
+// ===== editor: only the owner and editors see the button =====
+let photos = [];
+function openEditor() {
+  for (const k of ["hello","to","msg","from","start","moments"]) $("e-"+k).value = DATA[k];
+  $("e-reasons").querySelectorAll("input").forEach((x,i) => x.value = DATA.reasons[i] || "");
+  photos = n5.concat(5).map(i => ({...(DATA.photos[i] || {text:""})}));
+  $("e-photos").querySelectorAll("div").forEach((row,i) => {
+    const [img, file, cap] = row.children;
+    img.hidden = !photos[i].img; if (photos[i].img) img.src = photos[i].img;
+    file.value = ""; cap.value = photos[i].text;
+  });
+  $("status").textContent = "";
+  $("editor").hidden = false;
+}
+for (const i of n5) $("e-reasons").append(el("input", {id:"e-r"+i, ariaLabel:"Reason "+(i+1)}));
+for (const i of n5.concat(5)) {
+  const row = el("div"), img = el("img", {alt:"", hidden:true});
+  const file = el("input", {type:"file", accept:"image/*", id:"e-f"+i, ariaLabel:"Photo "+(i+1)});
+  file.onchange = () => { if (file.files[0]) { img.src = URL.createObjectURL(file.files[0]); img.hidden = false; } };
+  row.append(img, file, el("input", {id:"e-c"+i, placeholder:"Caption for photo "+(i+1)}));
+  $("e-photos").append(row);
+}
+// one sheet cell holds at most 50,000 characters, so shrink until the photo fits
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  for (let size = 800; size >= 200; size -= 100) {
+    const k = Math.min(1, size / Math.max(bmp.width, bmp.height));
+    const c = el("canvas", {width: Math.round(bmp.width*k), height: Math.round(bmp.height*k)});
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const url = c.toDataURL("image/jpeg", .75);
+    if (url.length < 49000) return url;
+  }
+  throw new Error("Photo is too large");
+}
+const API = "https://script.google.com/macros/s/AKfycbwVeqq69JeQAbQX4hLHlV0pM57WPAZyG2r2Kr65Lf-z0lhEvGw-MWNFrk1LqdqHhpyuig/exec";
+const server = async (action, password, data) => {
+  const res = await fetch(API, {method: "POST", body: JSON.stringify({action, password, data})});
+  const out = await res.json();
+  if (out.error) throw new Error(out.error);
+  return out.result;
+};
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("save").disabled = true; $("status").textContent = "Saving…";
+  try {
+    const rows = $("e-photos").querySelectorAll("div");
+    for (let i = 0; i < rows.length; i++) {
+      const [, file, cap] = rows[i].children;
+      if (file.files[0]) { photos[i].img = await shrink(file.files[0]); file.value = ""; }
+      photos[i].text = cap.value;
+    }
+    const next = {};
+    for (const k of ["hello","to","msg","from","start","moments"]) next[k] = $("e-"+k).value;
+    next.reasons = [...$("e-reasons").querySelectorAll("input")].map(x => x.value).filter(Boolean);
+    next.photos = photos.filter(p => p.img || p.text).map(p => ({img: p.img || "", text: p.text}));
+    await server("save", $("e-pass").value, next);
+    DATA = next; render();
+    $("status").textContent = "Saved ✓";
+  } catch (err) {
+    $("status").textContent = "Not saved: " + (err.message || "please try again");
+  }
+  $("save").disabled = false;
+};
+$("edit").onclick = openEditor;
+$("close").onclick = () => $("editor").hidden = true;
+render();
+server("load").then(saved => {
+  if (saved) { DATA = {...DATA, ...saved}; render(); }
+  // the Edit button appears only when the link ends with ?edit=1
+  $("edit").hidden = !new URLSearchParams(location.search).has("edit");
+}).catch(() => alert("Could not load from Google Sheet. Please reload."));
+</script>
+</body>
+</html>
