@@ -210,7 +210,7 @@ async function turn() {
   $("tray").replaceChildren(envelope(i));
   await wait(900);
   if (id !== run) return;
-  $("won").textContent = "💌 " + DATA.reasons[i];
+  $("won").textContent = DATA.reasons[i];
   finaleDue = !pool.length && !!DATA.finale;
   $("pop").showModal();
   busy = false; $("grab").disabled = false;
@@ -394,5 +394,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* phone held sideways */
 @media (max-height:500px){#stage{gap:16px}#env{width:240px;margin-top:48px}}
 </style>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<button id="mute" type="button" hidden style="position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10;padding:10px 18px;border:0;border-radius:99px;background:var(--seal);color:#fff;font:600 1rem Anuphan,sans-serif;cursor:pointer">♫ หยุดเพลง</button>
+<script>
+// phones only allow sound after a tap, so the song starts with the envelope
+const song = document.getElementById("song"), mute = document.getElementById("mute");
+document.getElementById("env").addEventListener("click", () => song.play().then(() => mute.hidden = false).catch(() => {}));
+mute.onclick = () => song.paused ? song.play() : song.pause();
+song.onplay = () => mute.textContent = "♫ หยุดเพลง";
+song.onpause = () => mute.textContent = "♫ เล่นเพลง";
+</script>
 </body>
 </html>
