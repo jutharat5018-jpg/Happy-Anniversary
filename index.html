@@ -142,8 +142,7 @@ figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
   <label>หัวข้อเหนือรูป<input id="e-moments"></label>
   <fieldset id="e-photos"><legend>รูปภาพ</legend></fieldset>
   <button type="button" id="add-f">+ เพิ่มรูป</button>
-  <input id="many" type="file" accept="image/*" multiple hidden>
-  <p id="status" role="status"></p>
+    <p id="status" role="status"></p>
   <button id="save">บันทึก</button>
   <button type="button" id="close">ปิด</button>
 </form></div>
@@ -295,16 +294,13 @@ function addPhoto(p = {}, picked) {
     const v = link.value.trim(), id = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
     row.data = img.src = id ? `https://drive.google.com/thumbnail?id=${id[1]}&sz=w1600` : v; img.hidden = !row.data; };
   file.hidden = true;
-  const pick = el("button", {type:"button", textContent:"เลือกรูปจากเครื่อง", onclick: () => file.click()});
-  row.append(img, file, el("input", {value:p.text || "", placeholder:"คำบรรยาย", ariaLabel:"คำบรรยาย"}), link, removeButton(row), pick);
-  row.insertBefore(pick, row.children[2]);
+  row.append(img, file, el("input", {value:p.text || "", placeholder:"คำบรรยาย", ariaLabel:"คำบรรยาย"}), link, removeButton(row));
   row.insertBefore(el("input", {value:p.back || "", placeholder:"ข้อความหลังรูป", ariaLabel:"ข้อความหลังรูป"}), link);
   if (picked) show(picked);
   $("e-photos").append(row);
 }
 $("add-r").onclick = () => addReason();
-$("add-f").onclick = () => $("many").click();
-$("many").onchange = () => { for (const f of $("many").files) addPhoto({}, f); $("many").value = ""; };
+$("add-f").onclick = () => addPhoto();
 // one sheet cell holds at most 50,000 characters, so shrink until the photo fits
 async function shrink(file) {
   const bmp = await createImageBitmap(file);
