@@ -150,21 +150,16 @@ figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
 <script>
 // ===== Edit your text here =====
 let DATA = {
-  moments: "ช่วงเวลาของเรา",
-  finale: "เก็บครบทุกซองแล้ว 💖\nยังมีอีกอย่างที่อยากบอก\nรักที่สุดเลยนะ และอยากฉลองวันแบบนี้ด้วยกันไปอีกทุกปี",
-  hello: "happy anniversary 4 months",
-  to: "ถึงที่รัก",
-  msg: "ขอบคุณที่อยู่ข้างกันนะ\nทั้งวันที่หัวเราะ วันที่เหนื่อย และวันธรรมดาที่พิเศษขึ้นเพราะมีเธอ\n\nอยากจับมือเธอไว้แบบนี้ไปอีกหลายๆ ปี\nรักมากนะ",
-  from: "จากคนที่รักเธอเสมอ ♥",
+  moments: "",
+  finale: "",
+  hello: "Happy Anniversary 4 Months",
+  to: "",
+  msg: "",
+  from: "",
   start: "2026-08-27", // the day you got together (YYYY-MM-DD)
-  reasons: ["รอยยิ้มของเธอทำให้วันของเราดีขึ้น", "เธอรับฟังเราเสมอ", "เธอทำให้วันธรรมดาสนุก", "เธอเชื่อในตัวเรา", "อยู่กับเธอแล้วอุ่นใจเหมือนได้อยู่บ้าน"],
+  reasons: [],
   // src: photo, empty shows a placeholder
-  photos: [
-    {src:"", icon:"♡", text:"วันที่เราเจอกัน"},
-    {src:"", icon:"♡", text:"เดตที่ชอบที่สุด"},
-    {src:"", icon:"♡", text:"ทริปของเรา"},
-    {src:"", icon:"♡", text:"รอยยิ้มที่ชอบที่สุด"}
-  ]
+  photos: []
 };
 const $ = id => document.getElementById(id);
 const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
@@ -217,7 +212,7 @@ async function turn() {
   await wait(900);
   if (id !== run) return;
   $("won").textContent = "💌 " + DATA.reasons[i];
-  finaleDue = !pool.length;
+  finaleDue = !pool.length && !!DATA.finale;
   $("pop").showModal();
   busy = false; $("grab").disabled = false;
   if (!pool.length) $("grab").textContent = "อีกครั้ง";
@@ -230,13 +225,15 @@ function render() {
     const ph = el("div", {className: "ph", textContent: p.icon || "♡"});
     const card = el("button", {type:"button", className:"flip", ariaLabel:"พลิกรูป " + (p.text || "")});
     card.onclick = () => { card.classList.add("turning"); setTimeout(() => { card.classList.toggle("turned"); card.classList.remove("turning"); card.ariaPressed = card.classList.contains("turned"); card.ariaLabel = card.ariaPressed === "true" ? p.back || "แตะเพื่อดูรูป" : "พลิกรูป " + (p.text || ""); }, 200); };
-    card.append(src ? el("img", {src, alt: p.text, onerror: e => e.target.replaceWith(ph)}) : ph, el("span", {className:"behind", textContent: p.back || "รักนะ ♥"}));
+    card.append(src ? el("img", {src, alt: p.text, onerror: e => e.target.replaceWith(ph)}) : ph, el("span", {className:"behind", textContent: p.back || ""}));
     f.append(card, p.text || "");
     return f;
   }));
   const [y,mo,d] = DATA.start.split("-").map(Number), now = new Date();
   const n = Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) - Date.UTC(y,mo-1,d)) / 864e5) + 1; // the first day counts as day 1
   $("days").replaceChildren("อยู่ด้วยกันมาแล้ว", el("b", {textContent: n}), "วัน");
+  // hide the envelope machine until there is at least one message
+  $("machine").hidden = $("machine").previousElementSibling.hidden = !DATA.reasons.length;
   fillMachine();
 }
 function hearts() {
@@ -367,7 +364,12 @@ server("load").then(saved => {
     for (const k in old) if (JSON.stringify(saved[k]) === JSON.stringify(old[k])) delete saved[k];
     if (["Happy Anniversary", "Happy Anniversary 4 Months", "สุขสันต์ครบรอบ 4 เดือน"].includes(saved.hello)) delete saved.hello;
     if (saved.start === "2025-01-01") delete saved.start;
-    for (const p of saved.photos || []) p.text = caps[p.text] || p.text;
+    // also drop the Thai sample text, if it was saved
+    const sample = {moments: "ช่วงเวลาของเรา", finale: "เก็บครบทุกซองแล้ว 💖\nยังมีอีกอย่างที่อยากบอก\nรักที่สุดเลยนะ และอยากฉลองวันแบบนี้ด้วยกันไปอีกทุกปี", to: "ถึงที่รัก", msg: "ขอบคุณที่อยู่ข้างกันนะ\nทั้งวันที่หัวเราะ วันที่เหนื่อย และวันธรรมดาที่พิเศษขึ้นเพราะมีเธอ\n\nอยากจับมือเธอไว้แบบนี้ไปอีกหลายๆ ปี\nรักมากนะ", from: "จากคนที่รักเธอเสมอ ♥", reasons: ["รอยยิ้มของเธอทำให้วันของเราดีขึ้น", "เธอรับฟังเราเสมอ", "เธอทำให้วันธรรมดาสนุก", "เธอเชื่อในตัวเรา", "อยู่กับเธอแล้วอุ่นใจเหมือนได้อยู่บ้าน"]};
+    for (const k in sample) if (JSON.stringify(saved[k]) === JSON.stringify(sample[k])) delete saved[k];
+    const samples = [...Object.keys(caps), ...Object.values(caps)];
+    for (const p of saved.photos || []) if (samples.includes(p.text)) p.text = "";
+    if (saved.photos) saved.photos = saved.photos.filter(p => p.img || p.text || p.back);
     DATA = {...DATA, ...saved}; render(); }
 }).catch(err => console.warn("Google Sheet not loaded:", err));
 </script>
