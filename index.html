@@ -144,7 +144,7 @@ figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
 let DATA = {
   moments: "Our moments",
   finale: "เก็บครบทุกซองแล้ว 💖\nยังมีอีกอย่างที่อยากบอก\nรักที่สุดเลยนะ และอยากฉลองวันแบบนี้ด้วยกันไปอีกทุกปี",
-  hello: "Happy Anniversary",
+  hello: "Happy Anniversary 4 Months",
   to: "My love,",
   msg: "Thank you for being by my side.\nThrough the laughs, the tired days, and the ordinary ones that feel special because of you.\n\nI want to keep holding your hand for all the years to come.\nI love you so much.",
   from: "Yours always ♥",
@@ -334,7 +334,7 @@ $("close").onclick = () => $("editor").hidden = true;
 render();
 $("edit").hidden = !new URLSearchParams(location.search).has("edit");
 server("load").then(saved => {
-  if (saved) { DATA = {...DATA, ...saved}; render(); }
+  if (saved) { if (saved.hello === "Happy Anniversary") delete saved.hello; DATA = {...DATA, ...saved}; render(); }
 }).catch(err => console.warn("Google Sheet not loaded:", err));
 </script>
 </body>
