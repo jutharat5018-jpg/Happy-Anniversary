@@ -148,7 +148,7 @@ let DATA = {
   to: "My love,",
   msg: "Thank you for being by my side.\nThrough the laughs, the tired days, and the ordinary ones that feel special because of you.\n\nI want to keep holding your hand for all the years to come.\nI love you so much.",
   from: "Yours always ♥",
-  start: "2025-01-01", // SAMPLE date: the day you got together (YYYY-MM-DD)
+  start: "2026-08-27", // the day you got together (YYYY-MM-DD)
   reasons: ["Your smile makes my day","You always listen to me","You make ordinary days fun","You believe in me","You feel like home"],
   // src: photo, empty shows a placeholder
   photos: [
@@ -224,7 +224,7 @@ function render() {
     return f;
   }));
   const [y,mo,d] = DATA.start.split("-").map(Number), now = new Date();
-  const n = Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) - Date.UTC(y,mo-1,d)) / 864e5);
+  const n = Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) - Date.UTC(y,mo-1,d)) / 864e5) + 1; // the first day counts as day 1
   $("days").replaceChildren("Together for", el("b", {textContent: n}), "days");
   fillMachine();
 }
@@ -291,12 +291,18 @@ $("many").onchange = () => { for (const f of $("many").files) addPhoto({}, f); $
 // one sheet cell holds at most 50,000 characters, so shrink until the photo fits
 async function shrink(file) {
   const bmp = await createImageBitmap(file);
-  for (let size = 800; size >= 200; size -= 100) {
-    const k = Math.min(1, size / Math.max(bmp.width, bmp.height));
-    const c = el("canvas", {width: Math.round(bmp.width*k), height: Math.round(bmp.height*k)});
-    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    const url = c.toDataURL("image/jpeg", .75);
-    if (url.length < 49000) return url;
+  // photos show as squares, so crop first and spend every byte on what is visible
+  const side = Math.min(bmp.width, bmp.height);
+  for (let size = Math.min(900, side); size >= 100; size = Math.floor(size * .9)) {
+    const c = el("canvas", {width: size, height: size});
+    const g = c.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    g.drawImage(bmp, (bmp.width-side)/2, (bmp.height-side)/2, side, side, 0, 0, size, size);
+    for (const q of [.8, .65]) {
+      let url = c.toDataURL("image/webp", q); // smaller than JPEG at the same quality
+      if (!url.startsWith("data:image/webp")) url = c.toDataURL("image/jpeg", q);
+      if (url.length < 49000) return url;
+    }
   }
   throw new Error("Photo is too large");
 }
@@ -334,7 +340,7 @@ $("close").onclick = () => $("editor").hidden = true;
 render();
 $("edit").hidden = !new URLSearchParams(location.search).has("edit");
 server("load").then(saved => {
-  if (saved) { if (saved.hello === "Happy Anniversary") delete saved.hello; DATA = {...DATA, ...saved}; render(); }
+  if (saved) { if (saved.hello === "Happy Anniversary") delete saved.hello; if (saved.start === "2025-01-01") delete saved.start; DATA = {...DATA, ...saved}; render(); }
 }).catch(err => console.warn("Google Sheet not loaded:", err));
 </script>
 </body>
