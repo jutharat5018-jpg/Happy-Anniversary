@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our anniversary letter</title>
-<meta name="claude:search" content="An anniversary surprise letter. Tap the envelope and the paper slides out to show a message and photo memories, in bright pastel colors, with a capsule-style machine of love-reason envelopes.">
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<title>จดหมายวันครบรอบของเรา</title>
+<meta name="claude:search" content="จดหมายเซอร์ไพรส์วันครบรอบ แตะซองเพื่ออ่านข้อความ ดูรูปความทรงจำ และหมุนตู้สุ่มซองบอกรัก สีพาสเทล">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffe3ec;--env:#ffc8d6;--env2:#ffb3c6;--paper:#fffdf9;--ink:#3d2c5e;--seal:#9d86d9;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(160deg,#ffe3ec,#fff1c9 45%,#d5f0ff) fixed;color:var(--ink);font-family:Quicksand,sans-serif;font-weight:500;min-height:100vh;overflow-x:hidden}
+body{background:linear-gradient(160deg,#ffe3ec,#fff1c9 45%,#d5f0ff) fixed;color:var(--ink);font-family:Mali,sans-serif;font-weight:500;min-height:100vh;overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -20,7 +20,7 @@ h1{font-weight:500;font-size:1.5rem}
 #env{position:relative;width:min(320px,88vw);aspect-ratio:3/2;margin-top:70px;border:0;background:none;cursor:pointer;perspective:900px}
 #env span{position:absolute;display:block}
 .back{inset:0;background:#f4a6bb;border-radius:4px;box-shadow:0 16px 36px #0000001a}
-.peek{left:6%;right:6%;top:6%;height:88%;background:var(--paper);border-radius:6px;color:var(--ink);font:500 1.1rem Quicksand,sans-serif;padding-top:14px;z-index:1;transition:transform 1s .7s cubic-bezier(.3,.8,.3,1)}
+.peek{left:6%;right:6%;top:6%;height:88%;background:var(--paper);border-radius:6px;color:var(--ink);font:500 1.1rem Mali,sans-serif;padding-top:14px;z-index:1;transition:transform 1s .7s cubic-bezier(.3,.8,.3,1)}
 .front{inset:0;background:var(--env);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:0 0 4px 4px;z-index:2}
 .flap{left:0;right:0;top:0;height:62%;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;transition:transform .7s,z-index 0s .35s}
 .seal{left:50%;top:62%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--seal);color:var(--paper);font-size:18px;line-height:40px;z-index:4;box-shadow:none;transition:.3s;animation:beat 1.4s infinite}
@@ -31,10 +31,10 @@ h1{font-weight:500;font-size:1.5rem}
 </style>
 <main id="stage">
   <h1 id="hello"></h1>
-  <button id="env" aria-label="Open the envelope">
-    <span class="back"></span><span class="peek">For you ♥</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
+  <button id="env" aria-label="เปิดซองจดหมาย">
+    <span class="back"></span><span class="peek">ให้เธอ ♥</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
   </button>
-  <p>Tap the envelope</p>
+  <p>แตะที่ซองจดหมาย</p>
 </main>
 
 <style>
@@ -42,10 +42,10 @@ h1{font-weight:500;font-size:1.5rem}
 #letter.show{display:block;animation:rise 1s both}
 @keyframes rise{from{opacity:0;transform:translateY(80px)}}
 .sheet{background:var(--paper);color:var(--ink);border-radius:4px;padding:36px 26px;box-shadow:0 10px 30px #00000012;line-height:32px}
-.sheet h2{font:500 1.3rem/48px Quicksand,sans-serif;color:var(--seal)}
+.sheet h2{font:500 1.3rem/48px Mali,sans-serif;color:var(--seal)}
 #msg{white-space:pre-line;margin:16px 0}
 #from{text-align:right;font-weight:500}
-h3{font:500 1.2rem Quicksand,sans-serif;text-align:center;margin:40px 0 20px}
+h3{font:500 1.2rem Mali,sans-serif;text-align:center;margin:40px 0 20px}
 #photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:0 10px}
 figure{background:#fff;color:var(--ink);padding:10px 10px 14px;box-shadow:0 6px 18px #00000012;text-align:center}
 figure img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#fffdf9;font-size:2rem;margin-bottom:8px}
@@ -62,7 +62,7 @@ figure:nth-child(4n+1){background:#ffc2d4}figure:nth-child(4n+2){background:#ffe
 @keyframes swirl{to{transform:rotate(720deg)}}
 @keyframes tumble{to{transform:translate(6px,-14px) rotate(180deg)}}
 #base{width:230px;margin:-12px auto 0;position:relative;padding:24px 16px 16px;border-radius:16px;background:var(--seal)}
-#grab{width:84px;height:84px;border-radius:50%;border:6px solid #fff;background:#ffe58a;color:var(--ink);font:700 1rem Quicksand,sans-serif;cursor:pointer;transition:transform 1.2s}
+#grab{width:84px;height:84px;border-radius:50%;border:6px solid #fff;background:#ffe58a;color:var(--ink);font:700 1rem Mali,sans-serif;cursor:pointer;transition:transform 1.2s}
 #grab.turn{transform:rotate(360deg)}
 #grab:disabled{cursor:default}
 #tray{height:64px;margin-top:14px;border-radius:10px;background:#3d2c5e;display:flex;align-items:center;justify-content:center}
@@ -72,19 +72,19 @@ figure:nth-child(4n+1){background:#ffc2d4}figure:nth-child(4n+2){background:#ffe
 #pop[open]{animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
 #pop::backdrop{background:#3d2c5e99}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
-#won{white-space:pre-line;font:700 1.3rem/1.6 Quicksand,sans-serif;margin-bottom:24px;overflow-wrap:anywhere}
-#pop button{font:700 1rem Quicksand,sans-serif;padding:10px 28px;border:0;border-radius:99px;background:var(--env);color:var(--ink);cursor:pointer}
+#won{white-space:pre-line;font:700 1.3rem/1.6 Mali,sans-serif;margin-bottom:24px;overflow-wrap:anywhere}
+#pop button{font:700 1rem Mali,sans-serif;padding:10px 28px;border:0;border-radius:99px;background:var(--env);color:var(--ink);cursor:pointer}
 .fall{position:fixed;top:-30px;pointer-events:none;z-index:9;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-#edit{position:fixed;right:12px;bottom:12px;z-index:10;padding:10px 18px;border:0;border-radius:99px;background:var(--seal);color:#fff;font:700 1rem Quicksand,sans-serif;cursor:pointer}
+#edit{position:fixed;right:12px;bottom:12px;z-index:10;padding:10px 18px;border:0;border-radius:99px;background:var(--seal);color:#fff;font:700 1rem Mali,sans-serif;cursor:pointer}
 #editor{position:fixed;inset:0;z-index:11;overflow:auto;background:var(--paper);color:var(--ink);padding:20px 16px 48px}
 #edit[hidden],#editor[hidden]{display:none}
 #form{max-width:520px;margin:0 auto;display:grid;gap:12px}
 #form label{display:grid;gap:4px;font-weight:700}
-#form input,#form textarea{width:100%;font:500 1rem Quicksand,sans-serif;padding:10px;border:1px solid var(--env2);border-radius:8px;background:#fff;color:var(--ink)}
+#form input,#form textarea{width:100%;font:500 1rem Mali,sans-serif;padding:10px;border:1px solid var(--env2);border-radius:8px;background:#fff;color:var(--ink)}
 #form fieldset{border:1px solid var(--env);border-radius:12px;padding:12px;display:grid;gap:8px;min-width:0}
 #form img{width:96px;height:96px;object-fit:cover;border-radius:8px}
-#form button{font:700 1rem Quicksand,sans-serif;padding:12px;border-radius:99px;border:1px solid var(--seal);background:#fff;color:var(--ink);cursor:pointer}
+#form button{font:700 1rem Mali,sans-serif;padding:12px;border-radius:99px;border:1px solid var(--seal);background:#fff;color:var(--ink);cursor:pointer}
 #form #save{background:var(--env)}
 figure{position:relative;margin-top:6px}
 figure::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,#c7ead8cc 0 8px,#e3f6ecd9 8px 16px);box-shadow:0 1px 3px #0000001f}
@@ -104,58 +104,58 @@ figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
   #photos figure:nth-child(even)::before{left:-40px}
   #photos figure:nth-child(even)::after{left:-20px;width:20px}
 }
-#again{display:block;margin:40px auto 0;font:500 1rem Quicksand,sans-serif;padding:10px 24px;border-radius:99px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+#again{display:block;margin:40px auto 0;font:500 1rem Mali,sans-serif;padding:10px 24px;border-radius:99px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 </style>
 <section id="letter">
   <article class="sheet"><h2 id="to" tabindex="-1"></h2><p id="msg"></p><p id="from"></p></article>
   <div id="days"></div>
   <h3 id="moments"></h3>
   <div id="photos"></div>
-  <h3>Why I love you</h3>
+  <h3>ทำไมถึงรักเธอ</h3>
   <div id="machine">
     <div id="glass"></div>
-    <div id="base"><button id="grab">Turn</button><div id="tray"></div></div>
+    <div id="base"><button id="grab">หมุน</button><div id="tray"></div></div>
   </div>
-  <dialog id="pop" aria-labelledby="won"><form method="dialog"><p id="won"></p><button>Close</button></form></dialog>
-  <button id="again">Close the letter</button>
+  <dialog id="pop" aria-labelledby="won"><form method="dialog"><p id="won"></p><button>ปิด</button></form></dialog>
+  <button id="again">ปิดจดหมาย</button>
 </section>
 
-<button id="edit" hidden>✎ Edit</button>
+<button id="edit" hidden>✎ แก้ไข</button>
 <div id="editor" hidden><form id="form">
-  <h2>Edit your page</h2>
-  <label>Title<input id="e-hello"></label>
-  <label>Letter to<input id="e-to"></label>
-  <label>Message<textarea id="e-msg" rows="8"></textarea></label>
-  <label>From<input id="e-from"></label>
-  <label>Day you got together<input id="e-start" type="date" required></label>
-  <fieldset id="e-reasons"><legend>Messages in envelopes</legend></fieldset>
-  <button type="button" id="add-r">+ Add message</button>
-  <label>Final surprise (after all envelopes)<textarea id="e-finale" rows="4"></textarea></label>
-  <label>Heading above photos<input id="e-moments"></label>
-  <fieldset id="e-photos"><legend>Photos</legend></fieldset>
-  <button type="button" id="add-f">+ Add photos</button>
+  <h2>แก้ไขหน้าเว็บ</h2>
+  <label>หัวข้อ<input id="e-hello"></label>
+  <label>จดหมายถึง<input id="e-to"></label>
+  <label>ข้อความ<textarea id="e-msg" rows="8"></textarea></label>
+  <label>จาก<input id="e-from"></label>
+  <label>วันที่เริ่มคบกัน<input id="e-start" type="date" required></label>
+  <fieldset id="e-reasons"><legend>ข้อความในซอง</legend></fieldset>
+  <button type="button" id="add-r">+ เพิ่มข้อความ</button>
+  <label>เซอร์ไพรส์สุดท้าย (หลังเปิดครบทุกซอง)<textarea id="e-finale" rows="4"></textarea></label>
+  <label>หัวข้อเหนือรูป<input id="e-moments"></label>
+  <fieldset id="e-photos"><legend>รูปภาพ</legend></fieldset>
+  <button type="button" id="add-f">+ เพิ่มรูป</button>
   <input id="many" type="file" accept="image/*" multiple hidden>
   <p id="status" role="status"></p>
-  <button id="save">Save</button>
-  <button type="button" id="close">Close</button>
+  <button id="save">บันทึก</button>
+  <button type="button" id="close">ปิด</button>
 </form></div>
 <script>
 // ===== Edit your text here =====
 let DATA = {
-  moments: "Our moments",
+  moments: "ช่วงเวลาของเรา",
   finale: "เก็บครบทุกซองแล้ว 💖\nยังมีอีกอย่างที่อยากบอก\nรักที่สุดเลยนะ และอยากฉลองวันแบบนี้ด้วยกันไปอีกทุกปี",
-  hello: "Happy Anniversary 4 Months",
-  to: "My love,",
-  msg: "Thank you for being by my side.\nThrough the laughs, the tired days, and the ordinary ones that feel special because of you.\n\nI want to keep holding your hand for all the years to come.\nI love you so much.",
-  from: "Yours always ♥",
+  hello: "สุขสันต์ครบรอบ 4 เดือน",
+  to: "ถึงที่รัก",
+  msg: "ขอบคุณที่อยู่ข้างกันนะ\nทั้งวันที่หัวเราะ วันที่เหนื่อย และวันธรรมดาที่พิเศษขึ้นเพราะมีเธอ\n\nอยากจับมือเธอไว้แบบนี้ไปอีกหลายๆ ปี\nรักมากนะ",
+  from: "จากคนที่รักเธอเสมอ ♥",
   start: "2026-08-27", // the day you got together (YYYY-MM-DD)
-  reasons: ["Your smile makes my day","You always listen to me","You make ordinary days fun","You believe in me","You feel like home"],
+  reasons: ["รอยยิ้มของเธอทำให้วันของเราดีขึ้น", "เธอรับฟังเราเสมอ", "เธอทำให้วันธรรมดาสนุก", "เธอเชื่อในตัวเรา", "อยู่กับเธอแล้วอุ่นใจเหมือนได้อยู่บ้าน"],
   // src: photo, empty shows a placeholder
   photos: [
-    {src:"", icon:"♡", text:"The day we met"},
-    {src:"", icon:"♡", text:"Our favorite date"},
-    {src:"", icon:"♡", text:"Our trip"},
-    {src:"", icon:"♡", text:"My favorite smile"}
+    {src:"", icon:"♡", text:"วันที่เราเจอกัน"},
+    {src:"", icon:"♡", text:"เดตที่ชอบที่สุด"},
+    {src:"", icon:"♡", text:"ทริปของเรา"},
+    {src:"", icon:"♡", text:"รอยยิ้มที่ชอบที่สุด"}
   ]
 };
 const $ = id => document.getElementById(id);
@@ -181,7 +181,7 @@ function fillMachine() {
   pool = DATA.reasons.map((t,i) => i);
   $("pop").close();
   $("tray").replaceChildren(); $("glass").className = ""; $("grab").className = "";
-  $("grab").disabled = false; $("grab").textContent = "Turn";
+  $("grab").disabled = false; $("grab").textContent = "หมุน";
   showGlobe();
 }
 let finaleDue = false;
@@ -212,7 +212,7 @@ async function turn() {
   finaleDue = !pool.length;
   $("pop").showModal();
   busy = false; $("grab").disabled = false;
-  if (!pool.length) $("grab").textContent = "Again";
+  if (!pool.length) $("grab").textContent = "อีกครั้ง";
 }
 $("grab").onclick = turn;
 function render() {
@@ -225,7 +225,7 @@ function render() {
   }));
   const [y,mo,d] = DATA.start.split("-").map(Number), now = new Date();
   const n = Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) - Date.UTC(y,mo-1,d)) / 864e5) + 1; // the first day counts as day 1
-  $("days").replaceChildren("Together for", el("b", {textContent: n}), "days");
+  $("days").replaceChildren("อยู่ด้วยกันมาแล้ว", el("b", {textContent: n}), "วัน");
   fillMachine();
 }
 function hearts() {
@@ -268,20 +268,23 @@ function openEditor() {
   $("status").textContent = "";
   $("editor").hidden = false;
 }
-const removeButton = row => el("button", {type:"button", textContent:"Remove", onclick: () => row.remove()});
+const removeButton = row => el("button", {type:"button", textContent: "ลบ", onclick: () => row.remove()});
 function addReason(text = "") {
   const row = el("div", {className:"row"});
-  row.append(el("input", {value:text, ariaLabel:"Message"}), removeButton(row));
+  row.append(el("input", {value:text, ariaLabel:"ข้อความ"}), removeButton(row));
   $("e-reasons").append(row);
 }
 function addPhoto(p = {}, picked) {
   const row = el("div", {className:"row"}), img = el("img", {alt:"", hidden:!p.img});
   if (p.img) img.src = p.img;
-  const file = el("input", {type:"file", accept:"image/*", ariaLabel:"Photo"});
+  const file = el("input", {type:"file", accept:"image/*", ariaLabel:"รูป"});
   const show = f => { row.photo = f; img.src = URL.createObjectURL(f); img.hidden = false; };
-  file.onchange = () => { if (file.files[0]) show(file.files[0]); };
+  file.onchange = () => { if (file.files[0]) { row.children[3].value = ""; show(file.files[0]); } };
   row.data = p.img || "";
-  row.append(img, file, el("input", {value:p.text || "", placeholder:"Caption", ariaLabel:"Caption"}), removeButton(row));
+  // a file name or link keeps the original quality: only the text is saved to the Sheet
+  const link = el("input", {value: row.data.startsWith("data:") ? "" : row.data, placeholder:"ชื่อไฟล์รูปบน GitHub เช่น photo1.jpg (ชัดเท่าต้นฉบับ)", ariaLabel:"ชื่อไฟล์หรือลิงก์รูป"});
+  link.oninput = () => { row.photo = null; file.value = ""; row.data = img.src = link.value.trim(); img.hidden = !row.data; };
+  row.append(img, file, el("input", {value:p.text || "", placeholder:"คำบรรยาย", ariaLabel:"คำบรรยาย"}), link, removeButton(row));
   if (picked) show(picked);
   $("e-photos").append(row);
 }
@@ -304,7 +307,7 @@ async function shrink(file) {
       if (url.length < 49000) return url;
     }
   }
-  throw new Error("Photo is too large");
+  throw new Error("รูปใหญ่เกินไป");
 }
 const API = "https://script.google.com/macros/s/AKfycbzzanFJMghH1CNkWZpHimqXoDThk7EllQgs-N5vho9OCfgO0XIYBtMmvoL8oF-BnnCb1Q/exec";
 const server = async (action, data) => {
@@ -315,7 +318,7 @@ const server = async (action, data) => {
 };
 $("form").onsubmit = async e => {
   e.preventDefault();
-  $("save").disabled = true; $("status").textContent = "Saving…";
+  $("save").disabled = true; $("status").textContent = "กำลังบันทึก…";
   try {
     const list = [];
     for (const row of $("e-photos").querySelectorAll(".row")) {
@@ -329,9 +332,9 @@ $("form").onsubmit = async e => {
     next.photos = list;
     await server("save", next);
     DATA = next; render();
-    $("status").textContent = "Saved ✓";
+    $("status").textContent = "บันทึกแล้ว ✓";
   } catch (err) {
-    $("status").textContent = "Not saved: " + (err.message || "please try again");
+    $("status").textContent = "บันทึกไม่สำเร็จ: " + (err.message || "ลองใหม่อีกครั้ง");
   }
   $("save").disabled = false;
 };
@@ -340,7 +343,14 @@ $("close").onclick = () => $("editor").hidden = true;
 render();
 $("edit").hidden = !new URLSearchParams(location.search).has("edit");
 server("load").then(saved => {
-  if (saved) { if (saved.hello === "Happy Anniversary") delete saved.hello; if (saved.start === "2025-01-01") delete saved.start; DATA = {...DATA, ...saved}; render(); }
+  if (saved) {
+    // skip the old English sample text so the Thai text shows
+    const old = {moments: "Our moments", to: "My love,", msg: "Thank you for being by my side.\nThrough the laughs, the tired days, and the ordinary ones that feel special because of you.\n\nI want to keep holding your hand for all the years to come.\nI love you so much.", from: "Yours always ♥", reasons: ["Your smile makes my day","You always listen to me","You make ordinary days fun","You believe in me","You feel like home"]}, caps = {"The day we met": "วันที่เราเจอกัน", "Our favorite date": "เดตที่ชอบที่สุด", "Our trip": "ทริปของเรา", "My favorite smile": "รอยยิ้มที่ชอบที่สุด"};
+    for (const k in old) if (JSON.stringify(saved[k]) === JSON.stringify(old[k])) delete saved[k];
+    if (["Happy Anniversary", "Happy Anniversary 4 Months"].includes(saved.hello)) delete saved.hello;
+    if (saved.start === "2025-01-01") delete saved.start;
+    for (const p of saved.photos || []) p.text = caps[p.text] || p.text;
+    DATA = {...DATA, ...saved}; render(); }
 }).catch(err => console.warn("Google Sheet not loaded:", err));
 </script>
 </body>
