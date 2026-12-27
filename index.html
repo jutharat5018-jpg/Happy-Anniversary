@@ -230,8 +230,8 @@ let first = 0; // which batch of 5 envelopes is in the machine
 function openEditor() {
   for (const k of ["hello","to","msg","from","start","moments"]) $("e-"+k).value = DATA[k];
   for (const id of ["e-reasons","e-photos"]) $(id).querySelectorAll(".row").forEach(x => x.remove());
-  DATA.reasons.forEach(addReason);
-  DATA.photos.forEach(addPhoto);
+  DATA.reasons.forEach(t => addReason(t));
+  DATA.photos.forEach(p => addPhoto(p));
   $("status").textContent = "";
   $("editor").hidden = false;
 }
