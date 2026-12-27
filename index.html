@@ -67,7 +67,7 @@ figure:nth-child(4n+1){background:#ffc2d4}figure:nth-child(4n+2){background:#ffe
 #pop[open]{animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
 #pop::backdrop{background:#3d2c5e99}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
-#won{font:700 1.3rem/1.6 Quicksand,sans-serif;margin-bottom:24px;overflow-wrap:anywhere}
+#won{white-space:pre-line;font:700 1.3rem/1.6 Quicksand,sans-serif;margin-bottom:24px;overflow-wrap:anywhere}
 #pop button{font:700 1rem Quicksand,sans-serif;padding:10px 28px;border:0;border-radius:99px;background:var(--env);color:var(--ink);cursor:pointer}
 .fall{position:fixed;top:-30px;pointer-events:none;z-index:9;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
@@ -84,6 +84,21 @@ figure:nth-child(4n+1){background:#ffc2d4}figure:nth-child(4n+2){background:#ffe
 figure{position:relative;margin-top:6px}
 figure::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,#c7ead8cc 0 8px,#e3f6ecd9 8px 16px);box-shadow:0 1px 3px #0000001f}
 figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
+/* timeline: a line down the left (middle on wide screens), one stop per photo */
+#photos{display:flex;flex-direction:column;gap:36px;position:relative;padding:0}
+#photos::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:var(--seal)}
+#photos figure{margin:0 0 0 36px}
+#photos figure::before{content:"♥";top:20px;left:-36px;width:20px;height:20px;transform:none;border-radius:50%;background:var(--seal);color:#fff;font-size:12px;line-height:20px;box-shadow:0 0 0 4px var(--paper)}
+#photos figure::after{content:"";position:absolute;top:28px;left:-16px;width:16px;height:4px;background:var(--seal)}
+@media (min-width:600px){
+  #photos::before{left:50%}
+  #photos figure{width:calc(50% - 30px);margin:0}
+  #photos figure:nth-child(even){align-self:flex-end}
+  #photos figure:nth-child(odd)::before{left:calc(100% + 20px)}
+  #photos figure:nth-child(odd)::after{left:100%;width:20px}
+  #photos figure:nth-child(even)::before{left:-40px}
+  #photos figure:nth-child(even)::after{left:-20px;width:20px}
+}
 #again{display:block;margin:40px auto 0;font:500 1rem Quicksand,sans-serif;padding:10px 24px;border-radius:99px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 </style>
 <section id="letter">
@@ -110,6 +125,7 @@ figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
   <label>Day you got together<input id="e-start" type="date" required></label>
   <fieldset id="e-reasons"><legend>Messages in envelopes</legend></fieldset>
   <button type="button" id="add-r">+ Add message</button>
+  <label>Final surprise (after all envelopes)<textarea id="e-finale" rows="4"></textarea></label>
   <label>Heading above photos<input id="e-moments"></label>
   <fieldset id="e-photos"><legend>Photos</legend></fieldset>
   <button type="button" id="add-f">+ Add photos</button>
@@ -122,6 +138,7 @@ figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
 // ===== Edit your text here =====
 let DATA = {
   moments: "Our moments",
+  finale: "เก็บครบทุกซองแล้ว 💖\nยังมีอีกอย่างที่อยากบอก\nรักที่สุดเลยนะ และอยากฉลองวันแบบนี้ด้วยกันไปอีกทุกปี",
   hello: "Happy Anniversary",
   to: "My love,",
   msg: "Thank you for being by my side.\nThrough the laughs, the tired days, and the ordinary ones that feel special because of you.\n\nI want to keep holding your hand for all the years to come.\nI love you so much.",
@@ -155,8 +172,18 @@ function fillMachine() {
     $("glass").append(m);
   });
   $("claw").className = ""; $("claw").style.height = ""; moveClaw(2); lock(false);
+  finaleDue = false;
   $("pop").close();
 }
+let finaleDue = false;
+// after the last envelope's message is closed, show the surprise once
+$("pop").onclose = () => {
+  if (!finaleDue) return;
+  finaleDue = false;
+  $("won").textContent = DATA.finale;
+  $("pop").showModal();
+  hearts();
+};
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 async function grab() {
   if (busy) return;
@@ -176,6 +203,7 @@ async function grab() {
   $("won").textContent = "💌 " + DATA.reasons[first+i];
   $("pop").showModal();
   m.remove(); $("claw").className = ""; lock(false);
+  finaleDue = left.length === 1 && first+5 >= DATA.reasons.length;
   if (left.length === 1) $("grab").textContent = first+5 < DATA.reasons.length ? "More envelopes" : "Play again";
 }
 $("left").onclick = () => moveClaw(pos-1);
@@ -185,7 +213,8 @@ function render() {
   for (const k of ["hello","to","msg","from","moments"]) $(k).textContent = DATA[k];
   $("photos").replaceChildren(...DATA.photos.map(p => {
     const f = el("figure"), src = p.img || p.src;
-    f.append(src ? el("img", {src, alt: p.text}) : el("div", {className: "ph", textContent: p.icon || "♡"}), p.text);
+    const ph = el("div", {className: "ph", textContent: p.icon || "♡"});
+    f.append(src ? el("img", {src, alt: p.text, onerror: e => e.target.replaceWith(ph)}) : ph, p.text);
     return f;
   }));
   const [y,mo,d] = DATA.start.split("-").map(Number), now = new Date();
@@ -227,7 +256,7 @@ $("again").onclick = () => {
 // ===== editor: only the owner and editors see the button =====
 let first = 0; // which batch of 5 envelopes is in the machine
 function openEditor() {
-  for (const k of ["hello","to","msg","from","start","moments"]) $("e-"+k).value = DATA[k];
+  for (const k of ["hello","to","msg","from","start","moments","finale"]) $("e-"+k).value = DATA[k];
   for (const id of ["e-reasons","e-photos"]) $(id).querySelectorAll(".row").forEach(x => x.remove());
   DATA.reasons.forEach(t => addReason(t));
   DATA.photos.forEach(p => addPhoto(p));
@@ -284,7 +313,7 @@ $("form").onsubmit = async e => {
       if (row.data || text) list.push({img: row.data, text});
     }
     const next = {};
-    for (const k of ["hello","to","msg","from","start","moments"]) next[k] = $("e-"+k).value;
+    for (const k of ["hello","to","msg","from","start","moments","finale"]) next[k] = $("e-"+k).value;
     next.reasons = [...$("e-reasons").querySelectorAll("input")].map(x => x.value).filter(Boolean);
     next.photos = list;
     await server("save", next);
