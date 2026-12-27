@@ -31,10 +31,10 @@ h1{font-weight:500;font-size:1.5rem}
 </style>
 <main id="stage">
   <h1 id="hello"></h1>
-  <button id="env" aria-label="เปิดซองจดหมาย">
-    <span class="back"></span><span class="peek">ให้เธอ ♥</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
+  <button id="env" aria-label="Open the envelope">
+    <span class="back"></span><span class="peek">For you ♥</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
   </button>
-  <p>แตะที่ซองจดหมาย</p>
+  <p>Tap the envelope</p>
 </main>
 
 <style>
@@ -144,7 +144,7 @@ figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
 let DATA = {
   moments: "ช่วงเวลาของเรา",
   finale: "เก็บครบทุกซองแล้ว 💖\nยังมีอีกอย่างที่อยากบอก\nรักที่สุดเลยนะ และอยากฉลองวันแบบนี้ด้วยกันไปอีกทุกปี",
-  hello: "สุขสันต์ครบรอบ 4 เดือน",
+  hello: "Happy Anniversary 4 Months",
   to: "ถึงที่รัก",
   msg: "ขอบคุณที่อยู่ข้างกันนะ\nทั้งวันที่หัวเราะ วันที่เหนื่อย และวันธรรมดาที่พิเศษขึ้นเพราะมีเธอ\n\nอยากจับมือเธอไว้แบบนี้ไปอีกหลายๆ ปี\nรักมากนะ",
   from: "จากคนที่รักเธอเสมอ ♥",
@@ -347,7 +347,7 @@ server("load").then(saved => {
     // skip the old English sample text so the Thai text shows
     const old = {moments: "Our moments", to: "My love,", msg: "Thank you for being by my side.\nThrough the laughs, the tired days, and the ordinary ones that feel special because of you.\n\nI want to keep holding your hand for all the years to come.\nI love you so much.", from: "Yours always ♥", reasons: ["Your smile makes my day","You always listen to me","You make ordinary days fun","You believe in me","You feel like home"]}, caps = {"The day we met": "วันที่เราเจอกัน", "Our favorite date": "เดตที่ชอบที่สุด", "Our trip": "ทริปของเรา", "My favorite smile": "รอยยิ้มที่ชอบที่สุด"};
     for (const k in old) if (JSON.stringify(saved[k]) === JSON.stringify(old[k])) delete saved[k];
-    if (["Happy Anniversary", "Happy Anniversary 4 Months"].includes(saved.hello)) delete saved.hello;
+    if (["Happy Anniversary", "Happy Anniversary 4 Months", "สุขสันต์ครบรอบ 4 เดือน"].includes(saved.hello)) delete saved.hello;
     if (saved.start === "2025-01-01") delete saved.start;
     for (const p of saved.photos || []) p.text = caps[p.text] || p.text;
     DATA = {...DATA, ...saved}; render(); }
