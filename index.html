@@ -282,8 +282,10 @@ function addPhoto(p = {}, picked) {
   file.onchange = () => { if (file.files[0]) { row.children[3].value = ""; show(file.files[0]); } };
   row.data = p.img || "";
   // a file name or link keeps the original quality: only the text is saved to the Sheet
-  const link = el("input", {value: row.data.startsWith("data:") ? "" : row.data, placeholder:"ชื่อไฟล์รูปบน GitHub เช่น photo1.jpg (ชัดเท่าต้นฉบับ)", ariaLabel:"ชื่อไฟล์หรือลิงก์รูป"});
-  link.oninput = () => { row.photo = null; file.value = ""; row.data = img.src = link.value.trim(); img.hidden = !row.data; };
+  const link = el("input", {value: row.data.startsWith("data:") ? "" : row.data, placeholder:"วางลิงก์ Google Drive หรือชื่อไฟล์รูป (รูปชัด)", ariaLabel:"ชื่อไฟล์หรือลิงก์รูป"});
+  link.oninput = () => { row.photo = null; file.value = ""; // turn a Google Drive share link into an address an <img> can show
+    const v = link.value.trim(), id = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+    row.data = img.src = id ? `https://drive.google.com/thumbnail?id=${id[1]}&sz=w1600` : v; img.hidden = !row.data; };
   row.append(img, file, el("input", {value:p.text || "", placeholder:"คำบรรยาย", ariaLabel:"คำบรรยาย"}), link, removeButton(row));
   if (picked) show(picked);
   $("e-photos").append(row);
