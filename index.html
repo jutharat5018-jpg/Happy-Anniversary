@@ -267,7 +267,7 @@ async function shrink(file) {
   }
   throw new Error("Photo is too large");
 }
-const API = "https://script.google.com/macros/s/AKfycbwVeqq69JeQAbQX4hLHlV0pM57WPAZyG2r2Kr65Lf-z0lhEvGw-MWNFrk1LqdqHhpyuig/exec";
+const API = "https://script.google.com/macros/s/AKfycbzzanFJMghH1CNkWZpHimqXoDThk7EllQgs-N5vho9OCfgO0XIYBtMmvoL8oF-BnnCb1Q/exec";
 const server = async (action, password, data) => {
   const res = await fetch(API, {method: "POST", body: JSON.stringify({action, password, data})});
   const out = await res.json();
