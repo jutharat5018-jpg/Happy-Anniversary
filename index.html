@@ -287,10 +287,9 @@ $("form").onsubmit = async e => {
 $("edit").onclick = openEditor;
 $("close").onclick = () => $("editor").hidden = true;
 render();
+$("edit").hidden = new URLSearchParams(location.search).has("view");
 server("load").then(saved => {
   if (saved) { DATA = {...DATA, ...saved}; render(); }
-  // the Edit button appears only when the link ends with ?edit=1
-  $("edit").hidden = !new URLSearchParams(location.search).has("edit");
 }).catch(() => alert("Could not load from Google Sheet. Please reload."));
 </script>
 </body>
