@@ -108,9 +108,12 @@ figure:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
   <label>Message<textarea id="e-msg" rows="8"></textarea></label>
   <label>From<input id="e-from"></label>
   <label>Day you got together<input id="e-start" type="date" required></label>
-  <fieldset id="e-reasons"><legend>5 reasons (claw machine envelopes)</legend></fieldset>
+  <fieldset id="e-reasons"><legend>Messages in envelopes</legend></fieldset>
+  <button type="button" id="add-r">+ Add message</button>
   <label>Heading above photos<input id="e-moments"></label>
   <fieldset id="e-photos"><legend>Photos</legend></fieldset>
+  <button type="button" id="add-f">+ Add photos</button>
+  <input id="many" type="file" accept="image/*" multiple hidden>
   <label>Password<input id="e-pass" type="password" required></label>
   <p id="status" role="status"></p>
   <button id="save">Save</button>
@@ -145,7 +148,8 @@ const lock = v => { busy = v; for (const b of $("keys").children) b.disabled = v
 function fillMachine() {
   run++;
   $("glass").querySelectorAll(".mail").forEach(m => m.remove());
-  DATA.reasons.slice(0,5).forEach((t,i) => {
+  if (first >= DATA.reasons.length) first = 0;
+  DATA.reasons.slice(first, first+5).forEach((t,i) => {
     const m = el("div", {className: "mail", textContent: "♥"});
     m.style.cssText = `left:${spots[i]}%;bottom:${i%2 ? 26 : 10}px;--c:${covers[i]}`;
     m.dataset.i = i;
@@ -158,7 +162,7 @@ const wait = ms => new Promise(ok => setTimeout(ok, ms));
 async function grab() {
   if (busy) return;
   const left = [...$("glass").querySelectorAll(".mail")];
-  if (!left.length) return fillMachine();
+  if (!left.length) { first += 5; return fillMachine(); }
   lock(true);
   const id = run;
   // always catch the nearest envelope so nobody misses
@@ -170,10 +174,10 @@ async function grab() {
   $("claw").className = "grip"; await wait(300);
   $("claw").style.height = ""; m.style.bottom = "180px"; await wait(900);
   if (id !== run) return;
-  $("won").textContent = "💌 " + DATA.reasons[i];
+  $("won").textContent = "💌 " + DATA.reasons[first+i];
   $("pop").showModal();
   m.remove(); $("claw").className = ""; lock(false);
-  if (left.length === 1) $("grab").textContent = "Play again";
+  if (left.length === 1) $("grab").textContent = first+5 < DATA.reasons.length ? "More envelopes" : "Play again";
 }
 $("left").onclick = () => moveClaw(pos-1);
 $("right").onclick = () => moveClaw(pos+1);
@@ -222,27 +226,35 @@ $("again").onclick = () => {
 };
 
 // ===== editor: only the owner and editors see the button =====
-let photos = [];
+let first = 0; // which batch of 5 envelopes is in the machine
 function openEditor() {
   for (const k of ["hello","to","msg","from","start","moments"]) $("e-"+k).value = DATA[k];
-  $("e-reasons").querySelectorAll("input").forEach((x,i) => x.value = DATA.reasons[i] || "");
-  photos = n5.concat(5).map(i => ({...(DATA.photos[i] || {text:""})}));
-  $("e-photos").querySelectorAll("div").forEach((row,i) => {
-    const [img, file, cap] = row.children;
-    img.hidden = !photos[i].img; if (photos[i].img) img.src = photos[i].img;
-    file.value = ""; cap.value = photos[i].text;
-  });
+  for (const id of ["e-reasons","e-photos"]) $(id).querySelectorAll(".row").forEach(x => x.remove());
+  DATA.reasons.forEach(addReason);
+  DATA.photos.forEach(addPhoto);
   $("status").textContent = "";
   $("editor").hidden = false;
 }
-for (const i of n5) $("e-reasons").append(el("input", {id:"e-r"+i, ariaLabel:"Reason "+(i+1)}));
-for (const i of n5.concat(5)) {
-  const row = el("div"), img = el("img", {alt:"", hidden:true});
-  const file = el("input", {type:"file", accept:"image/*", id:"e-f"+i, ariaLabel:"Photo "+(i+1)});
-  file.onchange = () => { if (file.files[0]) { img.src = URL.createObjectURL(file.files[0]); img.hidden = false; } };
-  row.append(img, file, el("input", {id:"e-c"+i, placeholder:"Caption for photo "+(i+1)}));
+const removeButton = row => el("button", {type:"button", textContent:"Remove", onclick: () => row.remove()});
+function addReason(text = "") {
+  const row = el("div", {className:"row"});
+  row.append(el("input", {value:text, ariaLabel:"Message"}), removeButton(row));
+  $("e-reasons").append(row);
+}
+function addPhoto(p = {}, picked) {
+  const row = el("div", {className:"row"}), img = el("img", {alt:"", hidden:!p.img});
+  if (p.img) img.src = p.img;
+  const file = el("input", {type:"file", accept:"image/*", ariaLabel:"Photo"});
+  const show = f => { row.photo = f; img.src = URL.createObjectURL(f); img.hidden = false; };
+  file.onchange = () => { if (file.files[0]) show(file.files[0]); };
+  row.data = p.img || "";
+  row.append(img, file, el("input", {value:p.text || "", placeholder:"Caption", ariaLabel:"Caption"}), removeButton(row));
+  if (picked) show(picked);
   $("e-photos").append(row);
 }
+$("add-r").onclick = () => addReason();
+$("add-f").onclick = () => $("many").click();
+$("many").onchange = () => { for (const f of $("many").files) addPhoto({}, f); $("many").value = ""; };
 // one sheet cell holds at most 50,000 characters, so shrink until the photo fits
 async function shrink(file) {
   const bmp = await createImageBitmap(file);
@@ -266,16 +278,16 @@ $("form").onsubmit = async e => {
   e.preventDefault();
   $("save").disabled = true; $("status").textContent = "Saving…";
   try {
-    const rows = $("e-photos").querySelectorAll("div");
-    for (let i = 0; i < rows.length; i++) {
-      const [, file, cap] = rows[i].children;
-      if (file.files[0]) { photos[i].img = await shrink(file.files[0]); file.value = ""; }
-      photos[i].text = cap.value;
+    const list = [];
+    for (const row of $("e-photos").querySelectorAll(".row")) {
+      if (row.photo) { row.data = await shrink(row.photo); row.photo = null; }
+      const text = row.children[2].value;
+      if (row.data || text) list.push({img: row.data, text});
     }
     const next = {};
     for (const k of ["hello","to","msg","from","start","moments"]) next[k] = $("e-"+k).value;
     next.reasons = [...$("e-reasons").querySelectorAll("input")].map(x => x.value).filter(Boolean);
-    next.photos = photos.filter(p => p.img || p.text).map(p => ({img: p.img || "", text: p.text}));
+    next.photos = list;
     await server("save", $("e-pass").value, next);
     DATA = next; render();
     $("status").textContent = "Saved ✓";
@@ -290,7 +302,7 @@ render();
 $("edit").hidden = new URLSearchParams(location.search).has("view");
 server("load").then(saved => {
   if (saved) { DATA = {...DATA, ...saved}; render(); }
-}).catch(() => alert("Could not load from Google Sheet. Please reload."));
+}).catch(err => console.warn("Google Sheet not loaded:", err));
 </script>
 </body>
 </html>
